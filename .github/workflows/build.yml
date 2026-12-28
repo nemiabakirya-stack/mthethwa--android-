@@ -31,7 +31,11 @@ jobs:
         run: |
           unzip -o Mthethwa_Kotlin_Starter.zip -d project
           ls -la project
-
+      - name: Add app icon
+        run: |
+          mkdir -p project/app/src/main/res/drawable-nodpi
+          cp icon.png project/app/src/main/res/drawable-nodpi/app_icon.png
+          sed -i -E 's/android:(roundIcon|icon)="[^"]*"//g; s/<application/<application android:icon="@drawable\/app_icon"/' project/app/src/main/AndroidManifest.xml
       - name: Build APK
         run: |
           cd project
